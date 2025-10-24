@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоМир - Продажа автомобилей</title>
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4d00;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff4d00;
+        }
+        
+        /* Герой секция */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff4d00;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e04400;
+        }
+        
+        /* Фильтры */
+        .filters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: -50px auto 40px;
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Каталог автомобилей */
+        .cars-section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #1a1a1a;
+        }
+        
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .car-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .car-image {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .car-info {
+            padding: 20px;
+        }
+        
+        .car-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .car-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff4d00;
+            margin-bottom: 15px;
+        }
+        
+        /* Преимущества */
+        .features {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ff4d00;
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ff4d00;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">АвтоМир</div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#">Каталог</a></li>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Найдите свой идеальный автомобиль</h1>
+            <p>Широкий выбор новых и подержанных автомобилей по доступным ценам. Гарантия качества и лучший сервис.</p>
+            <a href="#catalog" class="btn">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <!-- Фильтры -->
+    <div class="container">
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="brand">Марка</label>
+                    <select id="brand">
+                        <option value="">Любая марка</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="bmw">BMW</option>
+                        <option value="mercedes">Mercedes-Benz</option>
+                        <option value="audi">Audi</option>
+                        <option value="honda">Honda</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="model">Модель</label>
+                    <select id="model">
+                        <option value="">Любая модель</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="year">Год выпуска</label>
+                    <select id="year">
+                        <option value="">Любой год</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="price-min">Цена от</label>
+                    <input type="number" id="price-min" placeholder="Минимальная цена">
+                </div>
+                <div class="filter-group">
+                    <label for="price-max">Цена до</label>
+                    <input type="number" id="price-max" placeholder="Максимальная цена">
+                </div>
+                <div class="filter-group">
+                    <label for="fuel">Тип топлива</label>
+                    <select id="fuel">
+                        <option value="">Любой</option>
+                        <option value="petrol">Бензин</option>
+                        <option value="diesel">Дизель</option>
+                        <option value="hybrid">Гибрид</option>
+                        <option value="electric">Электро</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>&nbsp;</label>
+                    <button class="btn" style="width: 100%;">Найти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Каталог автомобилей -->
+    <section class="cars-section" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Популярные автомобили</h2>
+            <div class="cars-grid">
+                <!-- Автомобиль 1 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Toyota Camry 2022</h3>
+                        <div class="car-details">
+                            <span>2.5 л / 181 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Бензин</span>
+                        </div>
+                        <div class="car-price">2 450 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Автомобиль 2 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">BMW X5 2021</h3>
+                        <div class="car-details">
+                            <span>3.0 л / 249 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Дизель</span>
+                        </div>
+                        <div class="car-price">5 890 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Автомобиль 3 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1563720223485-884b46c55c78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Mercedes-Benz C-Class</h3>
+                        <div class="car-details">
+                            <span>2.0 л / 197 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Бензин</span>
+                        </div>
+                        <div class="car-price">3 750 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Автомобиль 4 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Audi A4 2020</h3>
+                        <div class="car-details">
+                            <span>2.0 л / 190 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Бензин</span>
+                        </div>
+                        <div class="car-price">2 990 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Автомобиль 5 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Honda CR-V 2021</h3>
+                        <div class="car-details">
+                            <span>1.5 л / 193 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Бензин</span>
+                        </div>
+                        <div class="car-price">2 850 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Автомобиль 6 -->
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Volkswagen Tiguan 2022</h3>
+                        <div class="car-details">
+                            <span>2.0 л / 186 л.с.</span>
+                            <span>Автомат</span>
+                            <span>Бензин</span>
+                        </div>
+                        <div class="car-price">2 650 000 ₽</div>
+                        <a href="#" class="btn" style="display: block; text-align: center;">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <h3>Гарантия качества</h3>
+                    <p>Все автомобили проходят тщательную проверку перед продажей</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Лучшие цены</h3>
+                    <p>Предлагаем конкурентные цены и выгодные условия покупки</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Сервисное обслуживание</h3>
+                    <p>Полный спектр услуг по обслуживанию и ремонту автомобилей</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚗</div>
+                    <h3>Тест-драйв</h3>
+                    <p>Возможность протестировать автомобиль перед покупкой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>АвтоМир</h3>
+                    <p>Продажа новых и подержанных автомобилей с 2010 года. Гарантия качества и лучший сервис.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Каталог</h3>
+                    <ul>
+                        <li><a href="#">Новые автомобили</a></li>
+                        <li><a href="#">Автомобили с пробегом</a></li>
+                        <li><a href="#">Коммерческий транспорт</a></li>
+                        <li><a href="#">Спецпредложения</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>г. Москва, ул. Автозаводская, 15</li>
+                        <li>+7 (495) 123-45-67</li>
+                        <li>info@avtomir.ru</li>
+                        <li>Пн-Пт: 9:00-20:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 АвтоМир. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
